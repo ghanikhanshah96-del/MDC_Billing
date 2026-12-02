@@ -85,7 +85,7 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+          <div className="mx-auto w-full max-w-[19rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
             <RevenueCycleDiagram className="float-slow" />
           </div>
         </Container>
@@ -212,7 +212,7 @@ export default function HomePage() {
           ].map((p) => (
             <article
               key={p.title}
-              className="flex flex-col rounded-3xl border border-line bg-white p-8 sm:p-10"
+              className="flex flex-col rounded-3xl border border-line bg-white p-6 sm:p-10"
             >
               <h3 className="text-2xl font-bold">{p.title}</h3>
               <p className="mt-3">{p.body}</p>
@@ -264,7 +264,7 @@ export default function HomePage() {
             {engagementSteps.map((step, i) => (
               <li
                 key={step.title}
-                className="flex gap-5 rounded-2xl bg-white p-5 sm:p-6"
+                className="flex gap-4 rounded-2xl bg-white p-5 sm:gap-5 sm:p-6"
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-deep font-display text-sm font-bold text-white">
                   {i + 1}

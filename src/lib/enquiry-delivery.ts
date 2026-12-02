@@ -27,19 +27,25 @@ export async function deliverEnquiry(enquiry: Enquiry) {
     receivedAt: new Date().toISOString(),
     ...data,
     organizationTypeLabel:
-      organizationTypes.find((o) => o.value === data.organizationType)?.label ?? data.organizationType,
+      organizationTypes.find((o) => o.value === data.organizationType)?.label ??
+      data.organizationType,
   };
 
   const url = process.env.ENQUIRY_WEBHOOK_URL;
   if (!url) {
     if (process.env.NODE_ENV !== "production") {
-      console.info("[enquiry] (dev, no webhook configured)\n", JSON.stringify(payload, null, 2));
+      console.info(
+        "[enquiry] (dev, no webhook configured)\n",
+        JSON.stringify(payload, null, 2),
+      );
       return;
     }
     throw new EnquiryNotConfiguredError();
   }
 
-  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
   if (process.env.ENQUIRY_WEBHOOK_SECRET) {
     headers.Authorization = `Bearer ${process.env.ENQUIRY_WEBHOOK_SECRET}`;
   }

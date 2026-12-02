@@ -2,7 +2,10 @@ import { z } from "zod";
 import { organizationTypes } from "@/content/audiences";
 import { usStates } from "@/content/us-states";
 
-const orgValues = organizationTypes.map((o) => o.value) as [string, ...string[]];
+const orgValues = organizationTypes.map((o) => o.value) as [
+  string,
+  ...string[],
+];
 
 export const providerCountOptions = [
   "1 provider",
@@ -20,19 +23,37 @@ export const enquirySchema = z.object({
     .string()
     .trim()
     .max(40)
-    .refine((v) => v === "" || /^[+()\d\s.-]{7,}$/.test(v), "Please enter a valid phone number.")
+    .refine(
+      (v) => v === "" || /^[+()\d\s.-]{7,}$/.test(v),
+      "Please enter a valid phone number.",
+    )
     .optional()
     .default(""),
-  organization: z.string().trim().min(2, "Please enter your practice or organization name.").max(160),
-  organizationType: z.enum(orgValues, { error: "Please choose the option that best describes you." }),
-  providerCount: z.enum(providerCountOptions, { error: "Please choose a practice size." }),
+  organization: z
+    .string()
+    .trim()
+    .min(2, "Please enter your practice or organization name.")
+    .max(160),
+  organizationType: z.enum(orgValues, {
+    error: "Please choose the option that best describes you.",
+  }),
+  providerCount: z.enum(providerCountOptions, {
+    error: "Please choose a practice size.",
+  }),
   state: z.enum(usStates.map((s) => s.code) as [string, ...string[]], {
     error: "Please choose your state.",
   }),
   specialty: z.string().trim().max(120).optional().default(""),
   services: z.array(z.string().max(80)).max(20).optional().default([]),
-  message: z.string().trim().max(3000, "Please keep your message under 3,000 characters.").optional().default(""),
-  consent: z.literal(true, { error: "Please confirm you agree to be contacted." }),
+  message: z
+    .string()
+    .trim()
+    .max(3000, "Please keep your message under 3,000 characters.")
+    .optional()
+    .default(""),
+  consent: z.literal(true, {
+    error: "Please confirm you agree to be contacted.",
+  }),
   /** Honeypot: real users never see or fill this field. */
   company_website: z.string().max(0).optional().default(""),
 });

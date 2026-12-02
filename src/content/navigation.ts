@@ -30,10 +30,22 @@ export const footerNav: { heading: string; links: NavItem[] }[] = [
   {
     heading: "Who we serve",
     links: [
-      { label: "Independent practices", href: "/who-we-serve#independent-practices" },
-      { label: "Clinics & group practices", href: "/who-we-serve#clinics-and-groups" },
-      { label: "Multi-specialty practices", href: "/who-we-serve#multi-specialty" },
-      { label: "Healthcare organizations", href: "/who-we-serve#healthcare-organizations" },
+      {
+        label: "Independent practices",
+        href: "/who-we-serve#independent-practices",
+      },
+      {
+        label: "Clinics & group practices",
+        href: "/who-we-serve#clinics-and-groups",
+      },
+      {
+        label: "Multi-specialty practices",
+        href: "/who-we-serve#multi-specialty",
+      },
+      {
+        label: "Healthcare organizations",
+        href: "/who-we-serve#healthcare-organizations",
+      },
     ],
   },
 ];

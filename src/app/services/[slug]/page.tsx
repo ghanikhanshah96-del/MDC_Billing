@@ -118,7 +118,7 @@ export default async function ServicePage({
 
       <Section tone="aqua" labelledBy="fit-title">
         <div data-reveal-stagger className="grid gap-6 lg:grid-cols-2">
-          <div className="rounded-3xl bg-white p-8 sm:p-10">
+          <div className="rounded-3xl bg-white p-6 sm:p-10">
             <h2 id="fit-title" className="text-2xl font-bold">
               A good fit when…
             </h2>
@@ -135,7 +135,7 @@ export default async function ServicePage({
               ))}
             </ul>
           </div>
-          <div className="rounded-3xl bg-white p-8 sm:p-10">
+          <div className="rounded-3xl bg-white p-6 sm:p-10">
             <h2 className="text-2xl font-bold">How it works</h2>
             <ol className="mt-6 space-y-5">
               {service.howItWorks.map((step, i) => (

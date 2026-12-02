@@ -14,8 +14,14 @@ export type Audience = {
 export const organizationTypes = [
   { value: "independent", label: "Independent physician or solo practice" },
   { value: "clinic-group", label: "Small or medium clinic / group practice" },
-  { value: "multi-specialty", label: "Multi-provider or multi-specialty practice" },
-  { value: "organization", label: "Larger healthcare organization or medical group" },
+  {
+    value: "multi-specialty",
+    label: "Multi-provider or multi-specialty practice",
+  },
+  {
+    value: "organization",
+    label: "Larger healthcare organization or medical group",
+  },
   { value: "other", label: "Other" },
 ] as const;
 

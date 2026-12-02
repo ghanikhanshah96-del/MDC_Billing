@@ -208,8 +208,7 @@ export const services: Service[] = [
       },
       {
         title: "Corrections and resubmission",
-        detail:
-          "Fixing correctable errors and resubmitting claims promptly.",
+        detail: "Fixing correctable errors and resubmitting claims promptly.",
       },
       {
         title: "Appeals",

@@ -175,7 +175,9 @@ export function Header({ services }: { services: HeaderService[] }) {
         </nav>
 
         <div className="hidden lg:block">
-          <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
+          <ButtonLink href={primaryCta.href} className="whitespace-nowrap">
+            {primaryCta.label}
+          </ButtonLink>
         </div>
 
         {/* Mobile toggle */}

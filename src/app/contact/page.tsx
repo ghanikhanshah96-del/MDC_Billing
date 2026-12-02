@@ -71,7 +71,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
       <section className="bg-white py-14 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="rounded-3xl border border-line p-6 shadow-soft sm:p-10">
+            <div className="rounded-3xl border border-line p-5 shadow-soft sm:p-10">
               <Suspense fallback={<FormSkeleton />}>
                 <PrefilledForm searchParams={searchParams} />
               </Suspense>

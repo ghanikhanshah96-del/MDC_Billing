@@ -18,7 +18,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 type FieldErrors = Partial<Record<string, string>>;
 
 const inputBase =
-  "block w-full rounded-xl border bg-white px-4 py-3 text-[0.9375rem] text-ink placeholder:text-slate/60 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15";
+  "block w-full rounded-xl border bg-white px-4 py-3 text-base text-ink sm:text-[0.9375rem] placeholder:text-slate/60 transition-colors focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15";
 
 function Field({
   id,

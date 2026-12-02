@@ -7,7 +7,7 @@ type Variant = "primary" | "secondary" | "ghost" | "inverse";
 type Size = "md" | "lg";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-calm)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-calm)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 text-center leading-snug max-w-full";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -19,8 +19,8 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-[0.9375rem]",
-  lg: "h-12 px-6 text-base",
+  md: "min-h-11 px-5 py-2.5 text-[0.9375rem]",
+  lg: "min-h-12 px-6 py-3 text-base",
 };
 
 type CommonProps = {
@@ -57,7 +57,7 @@ export function ButtonLink({
       {children}
       {arrow && (
         <ArrowRight
-          className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-1"
           aria-hidden="true"
         />
       )}
@@ -78,7 +78,7 @@ export function Button({
       {children}
       {arrow && (
         <ArrowRight
-          className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/btn:translate-x-1"
           aria-hidden="true"
         />
       )}

@@ -2,7 +2,11 @@
  * General FAQs, grouped by topic.
  * Answers avoid unverified facts (pricing, timelines, certifications).
  */
-export type FaqGroup = { id: string; title: string; items: { q: string; a: string }[] };
+export type FaqGroup = {
+  id: string;
+  title: string;
+  items: { q: string; a: string }[];
+};
 
 export const faqGroups: FaqGroup[] = [
   {
