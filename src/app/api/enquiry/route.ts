@@ -1,5 +1,8 @@
 import { enquirySchema } from "@/lib/enquiry-schema";
-import { deliverEnquiry, EnquiryNotConfiguredError } from "@/lib/enquiry-delivery";
+import {
+  deliverEnquiry,
+  EnquiryNotConfiguredError,
+} from "@/lib/enquiry-delivery";
 
 // Very small in-memory rate limit (per server instance). For multi-instance
 // hosting, replace with a shared store or the host's built-in protection.
@@ -16,10 +19,14 @@ function rateLimited(ip: string) {
 }
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (rateLimited(ip)) {
     return Response.json(
-      { ok: false, message: "Too many submissions. Please try again in a few minutes." },
+      {
+        ok: false,
+        message: "Too many submissions. Please try again in a few minutes.",
+      },
       { status: 429 },
     );
   }
@@ -28,7 +35,10 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ ok: false, message: "Invalid request." }, { status: 400 });
+    return Response.json(
+      { ok: false, message: "Invalid request." },
+      { status: 400 },
+    );
   }
 
   const parsed = enquirySchema.safeParse(body);
@@ -43,7 +53,11 @@ export async function POST(request: Request) {
       fieldErrors[key] ??= issue.message;
     }
     return Response.json(
-      { ok: false, message: "Please check the highlighted fields.", fieldErrors },
+      {
+        ok: false,
+        message: "Please check the highlighted fields.",
+        fieldErrors,
+      },
       { status: 422 },
     );
   }
@@ -53,7 +67,9 @@ export async function POST(request: Request) {
     return Response.json({ ok: true });
   } catch (err) {
     if (err instanceof EnquiryNotConfiguredError) {
-      console.error("[enquiry] Delivery is not configured. Set ENQUIRY_WEBHOOK_URL.");
+      console.error(
+        "[enquiry] Delivery is not configured. Set ENQUIRY_WEBHOOK_URL.",
+      );
       return Response.json(
         {
           ok: false,
@@ -65,7 +81,10 @@ export async function POST(request: Request) {
     }
     console.error("[enquiry] Delivery failed:", err);
     return Response.json(
-      { ok: false, message: "Something went wrong sending your enquiry. Please try again." },
+      {
+        ok: false,
+        message: "Something went wrong sending your enquiry. Please try again.",
+      },
       { status: 502 },
     );
   }

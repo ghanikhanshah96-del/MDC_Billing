@@ -17,7 +17,9 @@ export function OwnerNote({ children }: { children: ReactNode }) {
     >
       <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
       <div>
-        <strong className="font-semibold">Owner confirmation needed (hidden in production): </strong>
+        <strong className="font-semibold">
+          Owner confirmation needed (hidden in production):{" "}
+        </strong>
         {children}
       </div>
     </aside>

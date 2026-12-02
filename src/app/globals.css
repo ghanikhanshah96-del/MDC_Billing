@@ -25,7 +25,8 @@
 
   /* Shape */
   --radius-card: 1rem;
-  --shadow-soft: 0 1px 2px rgb(16 40 63 / 0.04), 0 8px 24px -12px rgb(16 40 63 / 0.12);
+  --shadow-soft:
+    0 1px 2px rgb(16 40 63 / 0.04), 0 8px 24px -12px rgb(16 40 63 / 0.12);
 }
 
 @layer base {
@@ -112,5 +113,282 @@
     color: var(--color-brand-600);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion system                                                       */
+/* Calm, short, ease-out motion (Brief §5: no unnecessary animation).   */
+/* Everything is disabled under prefers-reduced-motion.                 */
+/* ------------------------------------------------------------------ */
+@theme {
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mv-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mv-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mv-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes mv-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes mv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mv-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes mv-pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@layer components {
+  /* Page-load entrance (hero). Use style="--d: 120ms" to stagger. */
+  .enter {
+    animation: mv-fade-up 0.8s var(--ease-calm) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Scroll reveal. Hidden only once JS has marked <html class="reveal-ready">,
+     so content is always visible without JavaScript. */
+  .reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 0.7s var(--ease-calm),
+      transform 0.7s var(--ease-calm);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal-ready [data-reveal="fade"] {
+    transform: none;
+  }
+  .reveal-ready [data-reveal="scale"] {
+    transform: scale(0.96);
+  }
+  .reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Children of [data-reveal-stagger] reveal one after another. */
+  .reveal-ready [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.6s var(--ease-calm),
+      transform 0.6s var(--ease-calm);
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(2) {
+    transition-delay: 80ms;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(3) {
+    transition-delay: 160ms;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(4) {
+    transition-delay: 240ms;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(5) {
+    transition-delay: 320ms;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(6) {
+    transition-delay: 400ms;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(7) {
+    transition-delay: 480ms;
+  }
+  .reveal-ready [data-reveal-stagger].is-visible > *:nth-child(n + 8) {
+    transition-delay: 560ms;
+  }
+
+  /* Dropdown + mobile menu panels */
+  .menu-panel {
+    transition:
+      opacity 0.22s var(--ease-calm),
+      transform 0.22s var(--ease-calm),
+      visibility 0s linear 0.22s;
+  }
+  .menu-panel[data-open="false"] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -8px, 0);
+    pointer-events: none;
+  }
+  .menu-panel[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .menu-panel[data-open="true"] .menu-stagger > li {
+    animation: mv-fade-up 0.45s var(--ease-calm) both;
+  }
+  .menu-panel[data-open="true"] .menu-stagger > li:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .menu-panel[data-open="true"] .menu-stagger > li:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .menu-panel[data-open="true"] .menu-stagger > li:nth-child(4) {
+    animation-delay: 120ms;
+  }
+  .menu-panel[data-open="true"] .menu-stagger > li:nth-child(5) {
+    animation-delay: 160ms;
+  }
+  .menu-panel[data-open="true"] .menu-stagger > li:nth-child(n + 6) {
+    animation-delay: 200ms;
+  }
+
+  /* Smooth FAQ accordion (progressive enhancement; instant where unsupported) */
+  details.accordion-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.35s var(--ease-calm),
+      opacity 0.3s var(--ease-calm),
+      content-visibility 0.35s allow-discrete;
+  }
+  details.accordion-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+
+  /* Revenue cycle diagram */
+  .rc-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mv-spin 60s linear infinite;
+  }
+  .rc-arc {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    animation: mv-draw 0.9s var(--ease-calm) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .rc-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mv-pop 0.6s var(--ease-calm) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .rc-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mv-pulse-ring 2.8s ease-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+  .rc-core {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mv-pop 0.7s var(--ease-calm) both;
+  }
+  .float-slow {
+    animation: mv-float 7s ease-in-out infinite;
+  }
+
+  /* Gentle page fade on route change (see app/template.tsx) */
+  .page-enter {
+    animation: mv-fade-in 0.45s var(--ease-calm) both;
+  }
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter,
+  .page-enter,
+  .rc-arc,
+  .rc-node,
+  .rc-core,
+  .rc-ring,
+  .rc-pulse,
+  .float-slow,
+  .menu-panel[data-open="true"] .menu-stagger > li {
+    animation: none !important;
+  }
+  .rc-arc {
+    stroke-dashoffset: 0;
+  }
+  .rc-pulse {
+    display: none;
+  }
+  .reveal-ready [data-reveal],
+  .reveal-ready [data-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@layer components {
+  .spin-slow {
+    animation: mv-spin 90s linear infinite;
+  }
+  .hero-glow {
+    animation: mv-glow 14s ease-in-out infinite;
+  }
+}
+@keyframes mv-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-40px, 30px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow,
+  .hero-glow {
+    animation: none !important;
   }
 }

@@ -8,7 +8,7 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="divide-y divide-line rounded-2xl border border-line bg-white">
       {items.map((item) => (
-        <details key={item.q} className="group px-5 sm:px-6">
+        <details key={item.q} className="accordion-item group px-5 sm:px-6">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-5 font-display text-[1.0625rem] font-semibold text-deep [&::-webkit-details-marker]:hidden">
             <span>{item.q}</span>
             <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-aqua text-deep transition-transform duration-200 group-open:rotate-45">

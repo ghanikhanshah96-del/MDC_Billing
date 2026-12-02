@@ -7,11 +7,13 @@ type Variant = "primary" | "secondary" | "ghost" | "inverse";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap";
+  "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-200 ease-[var(--ease-calm)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-deep",
-  secondary: "border border-deep/20 bg-white text-deep hover:border-deep/40 hover:bg-mist",
+  primary:
+    "bg-brand-600 text-white shadow-[0_6px_18px_-10px_rgb(23_74_120/0.6)] hover:bg-deep hover:shadow-[0_10px_24px_-12px_rgb(23_74_120/0.7)]",
+  secondary:
+    "border border-deep/20 bg-white text-deep hover:border-deep/40 hover:bg-mist",
   ghost: "text-brand-600 hover:text-deep px-0!",
   inverse: "bg-white text-deep hover:bg-aqua",
 };
@@ -47,9 +49,18 @@ export function ButtonLink({
   ...rest
 }: CommonProps & Omit<ComponentProps<typeof Link>, "className" | "children">) {
   return (
-    <Link href={href} className={buttonClasses({ variant, size, className })} {...rest}>
+    <Link
+      href={href}
+      className={buttonClasses({ variant, size, className })}
+      {...rest}
+    >
       {children}
-      {arrow && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+      {arrow && (
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+          aria-hidden="true"
+        />
+      )}
     </Link>
   );
 }
@@ -65,7 +76,12 @@ export function Button({
   return (
     <button className={buttonClasses({ variant, size, className })} {...rest}>
       {children}
-      {arrow && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
+      {arrow && (
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-1"
+          aria-hidden="true"
+        />
+      )}
     </button>
   );
 }

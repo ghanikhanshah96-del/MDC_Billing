@@ -41,7 +41,7 @@ export default function FaqPage() {
       />
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div data-reveal-stagger className="grid gap-10 lg:grid-cols-12">
           <nav aria-label="FAQ topics" className="lg:col-span-3">
             <ul className="flex flex-wrap gap-2 lg:sticky lg:top-28 lg:flex-col lg:gap-1">
               {groups.map((g) => (
@@ -58,7 +58,12 @@ export default function FaqPage() {
           </nav>
           <div className="space-y-12 lg:col-span-9">
             {groups.map((g) => (
-              <section key={g.id} id={g.id} aria-labelledby={`${g.id}-h`} className="scroll-mt-28">
+              <section
+                key={g.id}
+                id={g.id}
+                aria-labelledby={`${g.id}-h`}
+                className="scroll-mt-28"
+              >
                 <h2 id={`${g.id}-h`} className="mb-5 text-2xl font-bold">
                   {g.title}
                 </h2>
@@ -69,8 +74,14 @@ export default function FaqPage() {
         </div>
       </Section>
 
-      <CtaBand title="Have a question we didn't answer?" intro="Send us a short enquiry and we will get back to you." />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <CtaBand
+        title="Have a question we didn't answer?"
+        intro="Send us a short enquiry and we will get back to you."
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }

@@ -2,13 +2,25 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import {
+  RevealObserver,
+  revealBootScript,
+} from "@/components/motion/RevealObserver";
 import { publishedServices } from "@/content/services";
 import { site } from "@/content/site";
 import "./globals.css";
 
 // Both fonts are open-source (SIL Open Font License) and self-hosted by next/font.
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  display: "swap",
+});
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -31,12 +43,14 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const headerServices = publishedServices.map(({ slug, shortTitle, summary, icon }) => ({
-    slug,
-    shortTitle,
-    summary,
-    icon,
-  }));
+  const headerServices = publishedServices.map(
+    ({ slug, shortTitle, summary, icon }) => ({
+      slug,
+      shortTitle,
+      summary,
+      icon,
+    }),
+  );
 
   const orgJsonLd = {
     "@context": "https://schema.org",
@@ -51,8 +65,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en-US" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable} antialiased`}>
+    <html
+      lang="en-US"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${manrope.variable} ${inter.variable} antialiased`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
+        <RevealObserver />
         <a
           href="#main"
           className="sr-only z-[100] rounded-full bg-deep px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

@@ -13,10 +13,15 @@ export function ServiceCard({ service }: { service: Service }) {
         <Icon name={service.icon} className="h-6 w-6" aria-hidden="true" />
       </span>
       <h3 className="mt-5 text-xl font-bold">{service.title}</h3>
-      <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed">{service.summary}</p>
+      <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed">
+        {service.summary}
+      </p>
       <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:text-deep">
         Learn more
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        <ArrowRight
+          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+          aria-hidden="true"
+        />
         <span className="sr-only">about {service.title}</span>
       </span>
     </Link>

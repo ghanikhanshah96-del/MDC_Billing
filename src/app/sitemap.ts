@@ -3,7 +3,17 @@ import { publishedServices } from "@/content/services";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/services", "/who-we-serve", "/how-we-work", "/about", "/faq", "/contact", "/privacy", "/terms"];
+  const staticPaths = [
+    "",
+    "/services",
+    "/who-we-serve",
+    "/how-we-work",
+    "/about",
+    "/faq",
+    "/contact",
+    "/privacy",
+    "/terms",
+  ];
   return [
     ...staticPaths.map((p) => ({
       url: `${site.url}${p}`,

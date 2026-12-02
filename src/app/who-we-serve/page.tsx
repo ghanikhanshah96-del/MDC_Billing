@@ -41,27 +41,45 @@ export default function WhoWeServePage() {
 
       {audiences.map((a, i) => {
         return (
-          <Section key={a.id} id={a.id} tone={i % 2 === 0 ? "white" : "mist"} labelledBy={`${a.id}-title`}>
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <Section
+            key={a.id}
+            id={a.id}
+            tone={i % 2 === 0 ? "white" : "mist"}
+            labelledBy={`${a.id}-title`}
+          >
+            <div
+              data-reveal-stagger
+              className="grid gap-10 lg:grid-cols-12 lg:items-start"
+            >
               <div className="lg:col-span-5">
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-aqua text-teal-700">
                   <Icon name={a.icon} className="h-7 w-7" aria-hidden="true" />
                 </span>
-                <h2 id={`${a.id}-title`} className="mt-6 text-3xl font-bold sm:text-4xl">
+                <h2
+                  id={`${a.id}-title`}
+                  className="mt-6 text-3xl font-bold sm:text-4xl"
+                >
                   {a.title}
                 </h2>
                 <p className="mt-4 text-lg">{a.summary}</p>
-                <ButtonLink href={`/contact?type=${a.enquiryType}`} arrow className="mt-8">
+                <ButtonLink
+                  href={`/contact?type=${a.enquiryType}`}
+                  arrow
+                  className="mt-8"
+                >
                   Start an enquiry
                 </ButtonLink>
               </div>
-              <div className="grid gap-5 lg:col-span-7">
+              <div data-reveal-stagger className="grid gap-5 lg:col-span-7">
                 <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
                   <h3 className="text-lg font-bold">Common challenges</h3>
                   <ul className="mt-4 space-y-3">
                     {a.challenges.map((c) => (
                       <li key={c} className="flex items-start gap-3">
-                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+                        <span
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+                          aria-hidden="true"
+                        />
                         {c}
                       </li>
                     ))}
@@ -69,7 +87,11 @@ export default function WhoWeServePage() {
                 </div>
                 <div className="rounded-2xl bg-deep p-6 text-white/85 sm:p-8">
                   <h3 className="flex items-center gap-2 text-lg font-bold text-white!">
-                    <Check className="h-5 w-5 text-teal" strokeWidth={3} aria-hidden="true" />
+                    <Check
+                      className="h-5 w-5 text-teal"
+                      strokeWidth={3}
+                      aria-hidden="true"
+                    />
                     How Medvanta helps
                   </h3>
                   <p className="mt-3">{a.howWeHelp}</p>

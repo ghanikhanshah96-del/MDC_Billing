@@ -39,7 +39,13 @@ export function LogoMark({
 }
 
 /** Unified wordmark: MEDVANTA with HEALTHCARE SOLUTIONS directly beneath. */
-export function Wordmark({ tone = "light", className }: { tone?: Tone; className?: string }) {
+export function Wordmark({
+  tone = "light",
+  className,
+}: {
+  tone?: Tone;
+  className?: string;
+}) {
   return (
     <span className={cn("flex flex-col leading-none", className)}>
       <span
@@ -80,7 +86,11 @@ export function Logo({
   const classes = cn("inline-flex items-center gap-3", className);
   if (!asLink) return <span className={classes}>{content}</span>;
   return (
-    <Link href="/" className={classes} aria-label="Medvanta Healthcare Solutions, home">
+    <Link
+      href="/"
+      className={classes}
+      aria-label="Medvanta Healthcare Solutions, home"
+    >
       {content}
     </Link>
   );

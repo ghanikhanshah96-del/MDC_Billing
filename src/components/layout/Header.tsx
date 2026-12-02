@@ -11,7 +11,12 @@ import { primaryCta, primaryNav } from "@/content/navigation";
 import { Icon, type IconName } from "@/lib/icons";
 import { cn } from "@/lib/cn";
 
-export type HeaderService = { slug: string; shortTitle: string; summary: string; icon: IconName };
+export type HeaderService = {
+  slug: string;
+  shortTitle: string;
+  summary: string;
+  icon: IconName;
+};
 
 export function Header({ services }: { services: HeaderService[] }) {
   const pathname = usePathname();
@@ -44,7 +49,10 @@ export function Header({ services }: { services: HeaderService[] }) {
       }
     };
     const onClick = (e: MouseEvent) => {
-      if (servicesRef.current && !servicesRef.current.contains(e.target as Node)) {
+      if (
+        servicesRef.current &&
+        !servicesRef.current.contains(e.target as Node)
+      ) {
         setServicesOpen(false);
       }
     };
@@ -64,13 +72,16 @@ export function Header({ services }: { services: HeaderService[] }) {
     };
   }, [mobileOpen]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header
       className={cn(
         "sticky top-0 z-50 border-b bg-white transition-[border-color,box-shadow] duration-200",
-        scrolled ? "border-line shadow-[0_6px_20px_-16px_rgb(16_40_63/0.35)]" : "border-transparent",
+        scrolled
+          ? "border-line shadow-[0_6px_20px_-16px_rgb(16_40_63/0.35)]"
+          : "border-transparent",
       )}
     >
       <Container className="flex h-[4.5rem] items-center justify-between gap-6">
@@ -94,14 +105,18 @@ export function Header({ services }: { services: HeaderService[] }) {
                   >
                     {item.label}
                     <ChevronDown
-                      className={cn("h-4 w-4 transition-transform", servicesOpen && "rotate-180")}
+                      className={cn(
+                        "h-4 w-4 transition-transform",
+                        servicesOpen && "rotate-180",
+                      )}
                       aria-hidden="true"
                     />
                   </button>
                   <div
                     id="services-menu"
-                    hidden={!servicesOpen}
-                    className="absolute -left-4 top-full mt-3 w-[40rem] rounded-2xl border border-line bg-white p-3 shadow-soft"
+                    inert={!servicesOpen}
+                    data-open={servicesOpen}
+                    className="menu-panel absolute -left-4 top-full mt-3 w-[40rem] rounded-2xl border border-line bg-white p-3 shadow-soft"
                   >
                     <ul className="grid grid-cols-2 gap-1">
                       {services.map((s) => {
@@ -112,10 +127,16 @@ export function Header({ services }: { services: HeaderService[] }) {
                               className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-mist"
                             >
                               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-aqua text-teal-700">
-                                <Icon name={s.icon} className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
+                                <Icon
+                                  name={s.icon}
+                                  className="h-[1.125rem] w-[1.125rem]"
+                                  aria-hidden="true"
+                                />
                               </span>
                               <span>
-                                <span className="block font-semibold text-deep">{s.shortTitle}</span>
+                                <span className="block font-semibold text-deep">
+                                  {s.shortTitle}
+                                </span>
                                 <span className="mt-0.5 line-clamp-2 block text-sm leading-snug text-slate">
                                   {s.summary}
                                 </span>
@@ -166,19 +187,24 @@ export function Header({ services }: { services: HeaderService[] }) {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileOpen ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <Menu className="h-6 w-6" />
+          )}
         </button>
       </Container>
 
       {/* Mobile menu */}
       <div
         id="mobile-menu"
-        hidden={!mobileOpen}
-        className="fixed inset-x-0 top-[4.5rem] bottom-0 overflow-y-auto border-t border-line bg-white lg:hidden"
+        inert={!mobileOpen}
+        data-open={mobileOpen}
+        className="menu-panel fixed inset-x-0 top-[4.5rem] bottom-0 overflow-y-auto border-t border-line bg-white lg:hidden"
       >
         <Container className="py-6">
           <nav aria-label="Mobile">
-            <ul className="space-y-1">
+            <ul className="menu-stagger space-y-1">
               {primaryNav.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -186,7 +212,9 @@ export function Header({ services }: { services: HeaderService[] }) {
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
                       "block rounded-xl px-3 py-3 font-display text-lg font-semibold",
-                      isActive(item.href) ? "bg-aqua text-deep" : "text-deep hover:bg-mist",
+                      isActive(item.href)
+                        ? "bg-aqua text-deep"
+                        : "text-deep hover:bg-mist",
                     )}
                   >
                     {item.label}

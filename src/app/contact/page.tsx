@@ -17,7 +17,11 @@ export const metadata = pageMetadata({
 });
 
 /** Reads ?type= and ?service= to pre-fill the form (request-time data, so it streams in). */
-async function PrefilledForm({ searchParams }: { searchParams: PageProps<"/contact">["searchParams"] }) {
+async function PrefilledForm({
+  searchParams,
+}: {
+  searchParams: PageProps<"/contact">["searchParams"];
+}) {
   const sp = await searchParams;
   const typeParam = typeof sp.type === "string" ? sp.type : undefined;
   const serviceParam = typeof sp.service === "string" ? sp.service : undefined;
@@ -25,14 +29,19 @@ async function PrefilledForm({ searchParams }: { searchParams: PageProps<"/conta
   const defaultType = organizationTypes.some((o) => o.value === typeParam)
     ? (typeParam as OrganizationType)
     : undefined;
-  const defaultService = publishedServices.some((s) => s.slug === serviceParam) ? serviceParam : undefined;
+  const defaultService = publishedServices.some((s) => s.slug === serviceParam)
+    ? serviceParam
+    : undefined;
 
   return (
     <EnquiryForm
       key={`${defaultType ?? ""}-${defaultService ?? ""}`}
       defaultType={defaultType}
       defaultService={defaultService}
-      services={publishedServices.map((s) => ({ slug: s.slug, title: s.title }))}
+      services={publishedServices.map((s) => ({
+        slug: s.slug,
+        title: s.title,
+      }))}
     />
   );
 }
@@ -69,17 +78,32 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             </div>
           </div>
 
-          <aside className="space-y-6 lg:col-span-4" aria-label="What to expect">
+          <aside
+            className="space-y-6 lg:col-span-4"
+            aria-label="What to expect"
+          >
             <div className="rounded-3xl bg-aqua p-6 sm:p-8">
               <h2 className="text-xl font-bold">What happens next</h2>
               <ol className="mt-5 space-y-5">
                 {[
-                  { icon: ListChecks, text: "We review the details you share about your practice." },
-                  { icon: MessagesSquare, text: "We contact you to arrange an introductory conversation." },
-                  { icon: Clock, text: "If there is a fit, we propose a scope that matches your needs." },
+                  {
+                    icon: ListChecks,
+                    text: "We review the details you share about your practice.",
+                  },
+                  {
+                    icon: MessagesSquare,
+                    text: "We contact you to arrange an introductory conversation.",
+                  },
+                  {
+                    icon: Clock,
+                    text: "If there is a fit, we propose a scope that matches your needs.",
+                  },
                 ].map(({ icon: Icon, text }) => (
                   <li key={text} className="flex gap-3">
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
+                    <Icon
+                      className="mt-0.5 h-5 w-5 shrink-0 text-teal-700"
+                      aria-hidden="true"
+                    />
                     <span className="text-[0.9375rem]">{text}</span>
                   </li>
                 ))}
@@ -87,10 +111,12 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             </div>
 
             <div className="rounded-3xl border border-line p-6 sm:p-8">
-              <h2 className="text-lg font-bold">Please don’t send patient information</h2>
+              <h2 className="text-lg font-bold">
+                Please don’t send patient information
+              </h2>
               <p className="mt-2 text-[0.9375rem]">
-                This form is for business enquiries only. Do not include patient names, records or
-                any other protected health information.
+                This form is for business enquiries only. Do not include patient
+                names, records or any other protected health information.
               </p>
             </div>
 
@@ -98,8 +124,26 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               <div className="rounded-3xl border border-line p-6 sm:p-8">
                 <h2 className="text-lg font-bold">Other ways to reach us</h2>
                 <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
-                  {phone && <li><a className="text-brand-600 hover:text-deep" href={`tel:${phone.replace(/[^\d+]/g, "")}`}>{phone}</a></li>}
-                  {email && <li><a className="text-brand-600 hover:text-deep" href={`mailto:${email}`}>{email}</a></li>}
+                  {phone && (
+                    <li>
+                      <a
+                        className="text-brand-600 hover:text-deep"
+                        href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                      >
+                        {phone}
+                      </a>
+                    </li>
+                  )}
+                  {email && (
+                    <li>
+                      <a
+                        className="text-brand-600 hover:text-deep"
+                        href={`mailto:${email}`}
+                      >
+                        {email}
+                      </a>
+                    </li>
+                  )}
                   {address && <li>{address}</li>}
                   {hours && <li>{hours}</li>}
                 </ul>

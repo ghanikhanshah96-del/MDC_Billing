@@ -9,9 +9,17 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-1.5">
-            {i > 0 && <ChevronRight className="h-3.5 w-3.5 text-slate/60" aria-hidden="true" />}
+            {i > 0 && (
+              <ChevronRight
+                className="h-3.5 w-3.5 text-slate/60"
+                aria-hidden="true"
+              />
+            )}
             {item.href ? (
-              <Link href={item.href} className="hover:text-deep hover:underline underline-offset-4">
+              <Link
+                href={item.href}
+                className="hover:text-deep hover:underline underline-offset-4"
+              >
                 {item.label}
               </Link>
             ) : (

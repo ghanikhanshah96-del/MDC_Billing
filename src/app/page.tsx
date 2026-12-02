@@ -1,3 +1,4 @@
+import type React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
+
 export default function HomePage() {
   const featuredFaqs = faqGroups.flatMap((g) => g.items).slice(0, 4);
 
@@ -25,18 +28,33 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-mist to-white">
+        <div
+          aria-hidden="true"
+          className="hero-glow pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgb(98_170_165/0.18),transparent_65%)]"
+        />
         <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Revenue cycle management · United States</p>
-            <h1 className="mt-4 text-[2.5rem] font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
+            <p className="eyebrow enter">
+              Revenue cycle management · United States
+            </p>
+            <h1
+              style={d(90)}
+              className="enter mt-4 text-[2.5rem] font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.6rem]"
+            >
               Steady revenue, so your practice can focus on care.
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
-              Medvanta Healthcare Solutions manages the revenue cycle for US healthcare providers,
-              from medical billing and coding to credentialing, denial management and A/R
-              follow-up.
+            <p
+              style={d(180)}
+              className="enter mt-6 max-w-xl text-lg leading-relaxed sm:text-xl"
+            >
+              Medvanta Healthcare Solutions manages the revenue cycle for US
+              healthcare providers, from medical billing and coding to
+              credentialing, denial management and A/R follow-up.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div
+              style={d(270)}
+              className="enter mt-8 flex flex-col gap-3 sm:flex-row"
+            >
               <ButtonLink href="/contact" size="lg" arrow>
                 Request a consultation
               </ButtonLink>
@@ -44,7 +62,10 @@ export default function HomePage() {
                 Explore our services
               </ButtonLink>
             </div>
-            <ul className="mt-10 grid gap-3 text-[0.9375rem] sm:grid-cols-2">
+            <ul
+              style={d(360)}
+              className="enter mt-10 grid gap-3 text-[0.9375rem] sm:grid-cols-2"
+            >
               {[
                 "Independent practices to medical groups",
                 "Single services or full RCM",
@@ -53,7 +74,11 @@ export default function HomePage() {
               ].map((point) => (
                 <li key={point} className="flex items-center gap-2.5">
                   <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal/20 text-teal-700">
-                    <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                    <Check
+                      className="h-3.5 w-3.5"
+                      strokeWidth={3}
+                      aria-hidden="true"
+                    />
                   </span>
                   {point}
                 </li>
@@ -61,18 +86,27 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <RevenueCycleDiagram />
+            <RevenueCycleDiagram className="float-slow" />
           </div>
         </Container>
       </section>
 
       {/* Audience quick paths */}
-      <section aria-labelledby="audience-title" className="border-y border-line bg-white">
+      <section
+        aria-labelledby="audience-title"
+        className="border-y border-line bg-white"
+      >
         <Container className="py-10">
-          <h2 id="audience-title" className="text-center font-display text-sm font-bold uppercase tracking-[0.14em] text-slate!">
+          <h2
+            id="audience-title"
+            className="text-center font-display text-sm font-bold uppercase tracking-[0.14em] text-slate!"
+          >
             Support for practices and organizations of every size
           </h2>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul
+            data-reveal-stagger
+            className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+          >
             {audiences.map((a) => {
               return (
                 <li key={a.id}>
@@ -80,9 +114,16 @@ export default function HomePage() {
                     href={`/who-we-serve#${a.id}`}
                     className="group flex items-center gap-3 rounded-xl border border-line p-4 transition-colors hover:border-brand/40 hover:bg-mist"
                   >
-                    <Icon name={a.icon} className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true" />
+                    <Icon
+                      name={a.icon}
+                      className="h-6 w-6 shrink-0 text-teal-700"
+                      aria-hidden="true"
+                    />
                     <span className="font-semibold text-deep">{a.title}</span>
-                    <ArrowRight className="ml-auto h-4 w-4 text-slate transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    <ArrowRight
+                      className="ml-auto h-4 w-4 text-slate transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </li>
               );
@@ -105,10 +146,14 @@ export default function HomePage() {
           </ButtonLink>
         </div>
         <OwnerNote>
-          Confirm which services are delivered at launch. Unconfirmed services can be hidden by
-          setting <code>published: false</code> in <code>src/content/services.ts</code>.
+          Confirm which services are delivered at launch. Unconfirmed services
+          can be hidden by setting <code>published: false</code> in{" "}
+          <code>src/content/services.ts</code>.
         </OwnerNote>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul
+          data-reveal-stagger
+          className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        >
           {publishedServices.map((s) => (
             <li key={s.slug}>
               <ServiceCard service={s} />
@@ -117,9 +162,15 @@ export default function HomePage() {
           <li className="flex flex-col justify-center rounded-[var(--radius-card)] border border-dashed border-deep/25 p-6">
             <h3 className="text-xl font-bold">Not sure where to start?</h3>
             <p className="mt-2 text-[0.9375rem]">
-              Tell us what is happening in your practice and we will suggest where to focus first.
+              Tell us what is happening in your practice and we will suggest
+              where to focus first.
             </p>
-            <ButtonLink href="/contact" variant="ghost" arrow className="mt-4 self-start">
+            <ButtonLink
+              href="/contact"
+              variant="ghost"
+              arrow
+              className="mt-4 self-start"
+            >
               Talk to us
             </ButtonLink>
           </li>
@@ -134,35 +185,55 @@ export default function HomePage() {
           title="The right level of support, whatever your size"
           align="center"
         />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div data-reveal-stagger className="mt-12 grid gap-6 lg:grid-cols-2">
           {[
             {
               title: "Independent physicians and smaller practices",
               body: "A dependable billing partner without the cost of building an in-house team. Direct communication and simple reporting.",
-              points: ["Solo and small group practices", "Startup practices and new providers", "Clinics with stretched front-desk teams"],
+              points: [
+                "Solo and small group practices",
+                "Startup practices and new providers",
+                "Clinics with stretched front-desk teams",
+              ],
               href: "/contact?type=independent",
               cta: "Start an enquiry for your practice",
             },
             {
               title: "Multi-specialty practices and larger organizations",
               body: "Extra RCM capacity on defined workstreams, alongside your internal teams, with documented processes and accountability.",
-              points: ["Multi-provider and multi-specialty groups", "Medical groups and healthcare organizations", "A/R or denial backlogs that need focused work"],
+              points: [
+                "Multi-provider and multi-specialty groups",
+                "Medical groups and healthcare organizations",
+                "A/R or denial backlogs that need focused work",
+              ],
               href: "/contact?type=organization",
               cta: "Start an enquiry for your organization",
             },
           ].map((p) => (
-            <article key={p.title} className="flex flex-col rounded-3xl border border-line bg-white p-8 sm:p-10">
+            <article
+              key={p.title}
+              className="flex flex-col rounded-3xl border border-line bg-white p-8 sm:p-10"
+            >
               <h3 className="text-2xl font-bold">{p.title}</h3>
               <p className="mt-3">{p.body}</p>
               <ul className="mt-6 flex-1 space-y-2.5">
                 {p.points.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-teal-700" strokeWidth={3} aria-hidden="true" />
+                    <Check
+                      className="mt-1 h-4 w-4 shrink-0 text-teal-700"
+                      strokeWidth={3}
+                      aria-hidden="true"
+                    />
                     {pt}
                   </li>
                 ))}
               </ul>
-              <ButtonLink href={p.href} variant="secondary" arrow className="mt-8 self-start">
+              <ButtonLink
+                href={p.href}
+                variant="secondary"
+                arrow
+                className="mt-8 self-start"
+              >
                 {p.cta}
               </ButtonLink>
             </article>
@@ -172,7 +243,7 @@ export default function HomePage() {
 
       {/* Process */}
       <Section tone="aqua" labelledBy="process-title">
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div data-reveal-stagger className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading
               id="process-title"
@@ -180,13 +251,21 @@ export default function HomePage() {
               title="A clear path from first call to steady operations"
               intro="Every engagement follows the same transparent steps, so you know what to expect."
             />
-            <ButtonLink href="/how-we-work" variant="ghost" arrow className="mt-6">
+            <ButtonLink
+              href="/how-we-work"
+              variant="ghost"
+              arrow
+              className="mt-6"
+            >
               See how we work
             </ButtonLink>
           </div>
-          <ol className="grid gap-4 lg:col-span-8">
+          <ol data-reveal-stagger className="grid gap-4 lg:col-span-8">
             {engagementSteps.map((step, i) => (
-              <li key={step.title} className="flex gap-5 rounded-2xl bg-white p-5 sm:p-6">
+              <li
+                key={step.title}
+                className="flex gap-5 rounded-2xl bg-white p-5 sm:p-6"
+              >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-deep font-display text-sm font-bold text-white">
                   {i + 1}
                 </span>
@@ -208,11 +287,18 @@ export default function HomePage() {
           title="How we work with every client"
           align="center"
         />
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul
+          data-reveal-stagger
+          className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {principles.map((p) => {
             return (
               <li key={p.title} className="rounded-2xl bg-mist p-6">
-                <Icon name={p.icon} className="h-7 w-7 text-teal-700" aria-hidden="true" />
+                <Icon
+                  name={p.icon}
+                  className="h-7 w-7 text-teal-700"
+                  aria-hidden="true"
+                />
                 <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
                 <p className="mt-2 text-[0.9375rem]">{p.detail}</p>
               </li>
@@ -220,16 +306,21 @@ export default function HomePage() {
           })}
         </ul>
         <OwnerNote>
-          Space reserved for genuine testimonials, case studies or credentials once approved for
-          publication. None are shown until supplied (Brief §7).
+          Space reserved for genuine testimonials, case studies or credentials
+          once approved for publication. None are shown until supplied (Brief
+          §7).
         </OwnerNote>
       </Section>
 
       {/* FAQ preview */}
       <Section tone="mist" labelledBy="faq-title">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div data-reveal-stagger className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading id="faq-title" eyebrow="FAQ" title="Common questions" />
+            <SectionHeading
+              id="faq-title"
+              eyebrow="FAQ"
+              title="Common questions"
+            />
             <ButtonLink href="/faq" variant="ghost" arrow className="mt-6">
               View all FAQs
             </ButtonLink>

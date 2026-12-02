@@ -1,8 +1,20 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export function Container({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
+export function Container({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8", className)}
+    >
+      {children}
+    </div>
+  );
 }
 
 type Tone = "white" | "aqua" | "mist" | "deep";
@@ -33,7 +45,11 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("scroll-mt-24 py-16 sm:py-20 lg:py-24", tones[tone], className)}
+      className={cn(
+        "scroll-mt-24 py-16 sm:py-20 lg:py-24",
+        tones[tone],
+        className,
+      )}
     >
       <Container className={containerClassName}>{children}</Container>
     </section>
@@ -58,9 +74,18 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+    <div
+      data-reveal
+      className={cn(
+        "max-w-2xl",
+        align === "center" && "mx-auto text-center",
+        className,
+      )}
+    >
       {eyebrow && (
-        <p className={cn("eyebrow", tone === "dark" && "text-teal!")}>{eyebrow}</p>
+        <p className={cn("eyebrow", tone === "dark" && "text-teal!")}>
+          {eyebrow}
+        </p>
       )}
       <h2
         id={id}
@@ -72,7 +97,12 @@ export function SectionHeading({
         {title}
       </h2>
       {intro && (
-        <div className={cn("mt-4 text-lg", tone === "dark" ? "text-white/75" : "text-slate")}>
+        <div
+          className={cn(
+            "mt-4 text-lg",
+            tone === "dark" ? "text-white/75" : "text-slate",
+          )}
+        >
           {intro}
         </div>
       )}

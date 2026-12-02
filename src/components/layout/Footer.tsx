@@ -16,15 +16,19 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo tone="dark" />
             <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed">
-              Revenue cycle management for healthcare providers across the United States, from
-              independent practices to larger medical groups.
+              Revenue cycle management for healthcare providers across the
+              United States, from independent practices to larger medical
+              groups.
             </p>
             {/* Contact details render only once confirmed in src/content/site.ts */}
             {(email || phone || address) && (
               <ul className="mt-5 space-y-1 text-[0.9375rem]">
                 {phone && (
                   <li>
-                    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="hover:text-white">
+                    <a
+                      href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                      className="hover:text-white"
+                    >
                       {phone}
                     </a>
                   </li>
@@ -41,7 +45,10 @@ export function Footer() {
             )}
           </div>
 
-          <nav aria-label="Footer" className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
+          <nav
+            aria-label="Footer"
+            className="grid gap-8 sm:grid-cols-3 lg:col-span-8"
+          >
             <div>
               <h2 className="font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
                 Services
@@ -49,7 +56,10 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
                 {publishedServices.map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/services/${s.slug}`} className="hover:text-white">
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="hover:text-white"
+                    >
                       {s.shortTitle}
                     </Link>
                   </li>
@@ -77,8 +87,9 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CopyrightYear /> {site.legalName ?? "Medvanta Healthcare Solutions"}. Serving healthcare
-            providers in the United States.
+            © <CopyrightYear />{" "}
+            {site.legalName ?? "Medvanta Healthcare Solutions"}. Serving
+            healthcare providers in the United States.
           </p>
           <ul className="flex gap-5">
             {legalNav.map((link) => (
