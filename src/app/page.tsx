@@ -1,69 +1,246 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container, Section, SectionHeading } from "@/components/ui/Section";
+import { Accordion } from "@/components/ui/Accordion";
+import { OwnerNote } from "@/components/ui/OwnerNote";
+import { ServiceCard } from "@/components/sections/ServiceCard";
+import { CtaBand } from "@/components/sections/CtaBand";
+import { RevenueCycleDiagram } from "@/components/sections/RevenueCycleDiagram";
+import { publishedServices } from "@/content/services";
+import { audiences } from "@/content/audiences";
+import { engagementSteps, principles } from "@/content/process";
+import { faqGroups } from "@/content/faqs";
+import { Icon } from "@/lib/icons";
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+export default function HomePage() {
+  const featuredFaqs = faqGroups.flatMap((g) => g.items).slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-mist to-white">
+        <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Revenue cycle management · United States</p>
+            <h1 className="mt-4 text-[2.5rem] font-extrabold leading-[1.08] sm:text-5xl lg:text-[3.6rem]">
+              Steady revenue, so your practice can focus on care.
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed sm:text-xl">
+              Medvanta Healthcare Solutions manages the revenue cycle for US healthcare providers,
+              from medical billing and coding to credentialing, denial management and A/R
+              follow-up.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact" size="lg" arrow>
+                Request a consultation
+              </ButtonLink>
+              <ButtonLink href="/services" size="lg" variant="secondary">
+                Explore our services
+              </ButtonLink>
+            </div>
+            <ul className="mt-10 grid gap-3 text-[0.9375rem] sm:grid-cols-2">
+              {[
+                "Independent practices to medical groups",
+                "Single services or full RCM",
+                "Work within your existing systems",
+                "Clear, regular reporting",
+              ].map((point) => (
+                <li key={point} className="flex items-center gap-2.5">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal/20 text-teal-700">
+                    <Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+            <RevenueCycleDiagram />
+          </div>
+        </Container>
+      </section>
+
+      {/* Audience quick paths */}
+      <section aria-labelledby="audience-title" className="border-y border-line bg-white">
+        <Container className="py-10">
+          <h2 id="audience-title" className="text-center font-display text-sm font-bold uppercase tracking-[0.14em] text-slate!">
+            Support for practices and organizations of every size
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((a) => {
+              return (
+                <li key={a.id}>
+                  <Link
+                    href={`/who-we-serve#${a.id}`}
+                    className="group flex items-center gap-3 rounded-xl border border-line p-4 transition-colors hover:border-brand/40 hover:bg-mist"
+                  >
+                    <Icon name={a.icon} className="h-6 w-6 shrink-0 text-teal-700" aria-hidden="true" />
+                    <span className="font-semibold text-deep">{a.title}</span>
+                    <ArrowRight className="ml-auto h-4 w-4 text-slate transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Services */}
+      <Section tone="mist" labelledBy="services-title">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            id="services-title"
+            eyebrow="Services"
+            title="Revenue cycle services, connected end to end"
+            intro="Engage us for the complete revenue cycle, or only for the parts where you need help most."
+          />
+          <ButtonLink href="/services" variant="ghost" arrow>
+            All services
+          </ButtonLink>
+        </div>
+        <OwnerNote>
+          Confirm which services are delivered at launch. Unconfirmed services can be hidden by
+          setting <code>published: false</code> in <code>src/content/services.ts</code>.
+        </OwnerNote>
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {publishedServices.map((s) => (
+            <li key={s.slug}>
+              <ServiceCard service={s} />
+            </li>
+          ))}
+          <li className="flex flex-col justify-center rounded-[var(--radius-card)] border border-dashed border-deep/25 p-6">
+            <h3 className="text-xl font-bold">Not sure where to start?</h3>
+            <p className="mt-2 text-[0.9375rem]">
+              Tell us what is happening in your practice and we will suggest where to focus first.
+            </p>
+            <ButtonLink href="/contact" variant="ghost" arrow className="mt-4 self-start">
+              Talk to us
+            </ButtonLink>
+          </li>
+        </ul>
+      </Section>
+
+      {/* Two pathways */}
+      <Section labelledBy="pathways-title">
+        <SectionHeading
+          id="pathways-title"
+          eyebrow="Who we serve"
+          title="The right level of support, whatever your size"
+          align="center"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {[
+            {
+              title: "Independent physicians and smaller practices",
+              body: "A dependable billing partner without the cost of building an in-house team. Direct communication and simple reporting.",
+              points: ["Solo and small group practices", "Startup practices and new providers", "Clinics with stretched front-desk teams"],
+              href: "/contact?type=independent",
+              cta: "Start an enquiry for your practice",
+            },
+            {
+              title: "Multi-specialty practices and larger organizations",
+              body: "Extra RCM capacity on defined workstreams, alongside your internal teams, with documented processes and accountability.",
+              points: ["Multi-provider and multi-specialty groups", "Medical groups and healthcare organizations", "A/R or denial backlogs that need focused work"],
+              href: "/contact?type=organization",
+              cta: "Start an enquiry for your organization",
+            },
+          ].map((p) => (
+            <article key={p.title} className="flex flex-col rounded-3xl border border-line bg-white p-8 sm:p-10">
+              <h3 className="text-2xl font-bold">{p.title}</h3>
+              <p className="mt-3">{p.body}</p>
+              <ul className="mt-6 flex-1 space-y-2.5">
+                {p.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-teal-700" strokeWidth={3} aria-hidden="true" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <ButtonLink href={p.href} variant="secondary" arrow className="mt-8 self-start">
+                {p.cta}
+              </ButtonLink>
+            </article>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </Section>
+
+      {/* Process */}
+      <Section tone="aqua" labelledBy="process-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              id="process-title"
+              eyebrow="How we work"
+              title="A clear path from first call to steady operations"
+              intro="Every engagement follows the same transparent steps, so you know what to expect."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <ButtonLink href="/how-we-work" variant="ghost" arrow className="mt-6">
+              See how we work
+            </ButtonLink>
+          </div>
+          <ol className="grid gap-4 lg:col-span-8">
+            {engagementSteps.map((step, i) => (
+              <li key={step.title} className="flex gap-5 rounded-2xl bg-white p-5 sm:p-6">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-deep font-display text-sm font-bold text-white">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold">{step.title}</h3>
+                  <p className="mt-1 text-[0.9375rem]">{step.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-      </main>
-    </div>
+      </Section>
+
+      {/* Principles */}
+      <Section labelledBy="principles-title">
+        <SectionHeading
+          id="principles-title"
+          eyebrow="Our approach"
+          title="How we work with every client"
+          align="center"
+        />
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map((p) => {
+            return (
+              <li key={p.title} className="rounded-2xl bg-mist p-6">
+                <Icon name={p.icon} className="h-7 w-7 text-teal-700" aria-hidden="true" />
+                <h3 className="mt-4 text-lg font-bold">{p.title}</h3>
+                <p className="mt-2 text-[0.9375rem]">{p.detail}</p>
+              </li>
+            );
+          })}
+        </ul>
+        <OwnerNote>
+          Space reserved for genuine testimonials, case studies or credentials once approved for
+          publication. None are shown until supplied (Brief §7).
+        </OwnerNote>
+      </Section>
+
+      {/* FAQ preview */}
+      <Section tone="mist" labelledBy="faq-title">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="faq-title" eyebrow="FAQ" title="Common questions" />
+            <ButtonLink href="/faq" variant="ghost" arrow className="mt-6">
+              View all FAQs
+            </ButtonLink>
+          </div>
+          <div className="lg:col-span-8">
+            <Accordion items={featuredFaqs} />
+          </div>
+        </div>
+      </Section>
+
+      <CtaBand />
+    </>
   );
 }
