@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "inverse" | "outlineLight";
+type Variant = "primary" | "secondary" | "ghost" | "inverse";
 type Size = "md" | "lg";
 
 const base =
@@ -15,10 +15,7 @@ const variants: Record<Variant, string> = {
   secondary:
     "border border-deep/20 bg-white text-deep hover:border-deep/40 hover:bg-mist",
   ghost: "text-brand-600 hover:text-deep px-0!",
-  inverse:
-    "bg-white text-deep shadow-[0_8px_24px_-12px_rgb(0_0_0/0.45)] hover:bg-aqua",
-  outlineLight:
-    "border border-white/35 bg-white/5 text-white hover:border-white/60 hover:bg-white/10",
+  inverse: "bg-white text-deep hover:bg-aqua",
 };
 
 const sizes: Record<Size, string> = {

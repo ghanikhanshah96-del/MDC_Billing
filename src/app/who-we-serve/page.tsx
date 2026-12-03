@@ -29,7 +29,7 @@ export default function WhoWeServePage() {
               <li key={a.id}>
                 <a
                   href={`#${a.id}`}
-                  className="inline-block rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-white/50 hover:bg-white/15"
+                  className="inline-block rounded-full border border-deep/15 bg-white px-4 py-2 text-sm font-medium text-deep hover:border-deep/40"
                 >
                   {a.title}
                 </a>

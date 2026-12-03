@@ -30,7 +30,7 @@ export default function HomePage() {
       <section className="surface surface-hero relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="hero-glow pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgb(98_170_165/0.25),transparent_65%)]"
+          className="hero-glow pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgb(98_170_165/0.18),transparent_65%)]"
         />
         <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
           <div className="lg:col-span-7">
@@ -45,7 +45,7 @@ export default function HomePage() {
             </h1>
             <p
               style={d(180)}
-              className="enter mt-6 max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl"
+              className="enter mt-6 max-w-xl text-lg leading-relaxed sm:text-xl"
             >
               Medvanta Healthcare Solutions manages the revenue cycle for US
               healthcare providers, from medical billing and coding to
@@ -55,16 +55,16 @@ export default function HomePage() {
               style={d(270)}
               className="enter mt-8 flex flex-col gap-3 sm:flex-row"
             >
-              <ButtonLink href="/contact" size="lg" variant="inverse" arrow>
+              <ButtonLink href="/contact" size="lg" arrow>
                 Request a consultation
               </ButtonLink>
-              <ButtonLink href="/services" size="lg" variant="outlineLight">
+              <ButtonLink href="/services" size="lg" variant="secondary">
                 Explore our services
               </ButtonLink>
             </div>
             <ul
               style={d(360)}
-              className="enter mt-10 grid gap-3 text-[0.9375rem] text-white/85 sm:grid-cols-2"
+              className="enter mt-10 grid gap-3 text-[0.9375rem] sm:grid-cols-2"
             >
               {[
                 "Independent practices to medical groups",
@@ -73,7 +73,7 @@ export default function HomePage() {
                 "Clear, regular reporting",
               ].map((point) => (
                 <li key={point} className="flex items-center gap-2.5">
-                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal/25 text-teal-300">
+                  <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-teal/20 text-teal-700">
                     <Check
                       className="h-3.5 w-3.5"
                       strokeWidth={3}
@@ -242,7 +242,7 @@ export default function HomePage() {
       </Section>
 
       {/* Process */}
-      <Section tone="deep" labelledBy="process-title">
+      <Section tone="aqua" labelledBy="process-title">
         <div data-reveal-stagger className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading
@@ -250,11 +250,10 @@ export default function HomePage() {
               eyebrow="How we work"
               title="A clear path from first call to steady operations"
               intro="Every engagement follows the same transparent steps, so you know what to expect."
-              tone="dark"
             />
             <ButtonLink
               href="/how-we-work"
-              variant="outlineLight"
+              variant="ghost"
               arrow
               className="mt-6"
             >
@@ -265,7 +264,7 @@ export default function HomePage() {
             {engagementSteps.map((step, i) => (
               <li
                 key={step.title}
-                className="flex gap-4 rounded-2xl bg-white p-5 text-slate shadow-[0_12px_32px_-18px_rgb(0_0_0/0.5)] sm:gap-5 sm:p-6"
+                className="flex gap-4 rounded-2xl bg-white p-5 sm:gap-5 sm:p-6"
               >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-deep font-display text-sm font-bold text-white">
                   {i + 1}
@@ -281,7 +280,7 @@ export default function HomePage() {
       </Section>
 
       {/* Principles */}
-      <Section tone="aqua" labelledBy="principles-title">
+      <Section labelledBy="principles-title">
         <SectionHeading
           id="principles-title"
           eyebrow="Our approach"
@@ -294,10 +293,7 @@ export default function HomePage() {
         >
           {principles.map((p) => {
             return (
-              <li
-                key={p.title}
-                className="rounded-2xl border border-white bg-white/80 p-6 shadow-soft"
-              >
+              <li key={p.title} className="rounded-2xl bg-mist p-6">
                 <Icon
                   name={p.icon}
                   className="h-7 w-7 text-teal-700"
@@ -317,7 +313,7 @@ export default function HomePage() {
       </Section>
 
       {/* FAQ preview */}
-      <Section labelledBy="faq-title">
+      <Section tone="mist" labelledBy="faq-title">
         <div data-reveal-stagger className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading
