@@ -24,16 +24,23 @@ export function LogoMark({
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="40" height="40" rx="10" fill={tile} />
+      <rect width="40" height="40" rx="11" fill={tile} />
       <path
-        d="M10.5 14.5 18.5 28.5 27 13.5"
+        d="M11 15 18.6 27.6 28.4 12.2"
         fill="none"
         stroke={stroke}
-        strokeWidth="3.6"
+        strokeWidth="3.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="30.2" cy="9.6" r="2.9" fill="#62AAA5" />
+      <circle
+        cx="28.4"
+        cy="12.2"
+        r="3.7"
+        fill="#62AAA5"
+        stroke={tile}
+        strokeWidth="1.6"
+      />
     </svg>
   );
 }
@@ -47,10 +54,10 @@ export function Wordmark({
   className?: string;
 }) {
   return (
-    <span className={cn("flex flex-col leading-none", className)}>
+    <span className={cn("inline-flex flex-col leading-none", className)}>
       <span
         className={cn(
-          "font-display text-[1.35rem] font-extrabold tracking-[0.08em]",
+          "whitespace-nowrap font-display text-[1.375rem] font-extrabold tracking-[0.12em]",
           tone === "light" ? "text-deep" : "text-white",
         )}
       >
@@ -58,7 +65,7 @@ export function Wordmark({
       </span>
       <span
         className={cn(
-          "mt-1 font-display text-[0.56rem] font-semibold tracking-[0.3em]",
+          "mt-[5px] whitespace-nowrap font-display text-[0.5625rem] font-bold tracking-[0.155em]",
           tone === "light" ? "text-slate" : "text-white/75",
         )}
       >
@@ -83,7 +90,7 @@ export function Logo({
       <Wordmark tone={tone} />
     </>
   );
-  const classes = cn("inline-flex items-center gap-3", className);
+  const classes = cn("inline-flex shrink-0 items-center gap-2.5", className);
   if (!asLink) return <span className={classes}>{content}</span>;
   return (
     <Link

@@ -30,7 +30,7 @@ export default function HomePage() {
       <section className="surface surface-hero relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="hero-glow pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgb(98_170_165/0.18),transparent_65%)]"
+          className="hero-glow pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgb(98_170_165/0.12),transparent_65%)]"
         />
         <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
           <div className="lg:col-span-7">
