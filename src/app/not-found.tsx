@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Section";
 
 export default function NotFound() {
   return (
-    <section className="bg-mist py-24 sm:py-32">
+    <section className="surface surface-hero py-24 sm:py-32">
       <Container className="text-center">
         <p className="eyebrow">Page not found</p>
         <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">

@@ -23,6 +23,11 @@ export type SiteConfig = {
   };
 };
 
+/** "tel:" href from a display phone number, e.g. "+1 (929) 340-7944" -> "tel:+19293407944". */
+export function telHref(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
 export const site: SiteConfig = {
   name: "MEDVANTA",
   descriptor: "HEALTHCARE SOLUTIONS",
@@ -35,9 +40,9 @@ export const site: SiteConfig = {
     "Medvanta Healthcare Solutions provides revenue cycle management for US healthcare providers, from medical billing and coding to credentialing, denial management and accounts receivable follow-up.",
   market: "United States",
   contact: {
-    // OWNER CONFIRMATION: do not invent. Leave null until supplied.
-    email: null,
-    phone: null,
+    // Supplied by the owner. Address and hours: leave null until supplied.
+    email: "info@medvantabilling.com",
+    phone: "+1 (929) 340-7944",
     address: null,
     hours: null,
   },

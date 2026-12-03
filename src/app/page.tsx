@@ -27,7 +27,7 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-mist to-white">
+      <section className="surface surface-hero relative overflow-hidden">
         <div
           aria-hidden="true"
           className="hero-glow pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgb(98_170_165/0.18),transparent_65%)]"

@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { site, telHref } from "@/content/site";
 import { Container } from "@/components/ui/Section";
 
 /**
@@ -17,7 +18,7 @@ export function CtaBand({
       <Container>
         <div
           data-reveal="scale"
-          className="relative overflow-hidden rounded-3xl bg-deep px-6 py-12 sm:px-12 sm:py-14 lg:px-16"
+          className="surface surface-deep relative overflow-hidden rounded-3xl px-6 py-12 sm:px-12 sm:py-14 lg:px-16"
         >
           <svg
             className="spin-slow pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 text-white/10"
@@ -68,6 +69,17 @@ export function CtaBand({
               >
                 I represent a larger organization
               </ButtonLink>
+              {site.contact.phone && (
+                <p className="mt-2 text-center text-sm text-white/70">
+                  Or call us at{" "}
+                  <a
+                    href={telHref(site.contact.phone)}
+                    className="font-semibold text-white underline-offset-4 hover:underline"
+                  >
+                    {site.contact.phone}
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </div>

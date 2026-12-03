@@ -20,10 +20,10 @@ export function Container({
 type Tone = "white" | "aqua" | "mist" | "deep";
 
 const tones: Record<Tone, string> = {
-  white: "bg-white",
-  aqua: "bg-aqua",
-  mist: "bg-mist",
-  deep: "bg-deep text-white/80",
+  white: "surface surface-white",
+  aqua: "surface surface-aqua",
+  mist: "surface surface-mist",
+  deep: "surface surface-deep text-white/80",
 };
 
 export function Section({

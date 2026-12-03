@@ -1,12 +1,12 @@
 import { Suspense } from "react";
-import { Clock, MessagesSquare, ListChecks } from "lucide-react";
+import { Clock, MessagesSquare, ListChecks, Mail, Phone } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Section";
 import { OwnerNote } from "@/components/ui/OwnerNote";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { organizationTypes, type OrganizationType } from "@/content/audiences";
 import { publishedServices } from "@/content/services";
-import { site } from "@/content/site";
+import { site, telHref } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -68,7 +68,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      <section className="bg-white py-14 sm:py-20">
+      <section className="surface surface-mist py-14 sm:py-20">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="rounded-3xl border border-line p-5 shadow-soft sm:p-10">
@@ -121,26 +121,48 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             </div>
 
             {(email || phone || address || hours) && (
-              <div className="rounded-3xl border border-line p-6 sm:p-8">
-                <h2 className="text-lg font-bold">Other ways to reach us</h2>
-                <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
+              <div className="surface surface-deep relative overflow-hidden rounded-3xl p-6 text-white/80 sm:p-8">
+                <h2 className="text-lg font-bold text-white!">
+                  Prefer to talk directly?
+                </h2>
+                <ul className="mt-5 space-y-3">
                   {phone && (
                     <li>
                       <a
-                        className="text-brand-600 hover:text-deep"
-                        href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                        href={telHref(phone)}
+                        className="group flex items-center gap-3 rounded-2xl bg-white/5 p-3 transition-colors hover:bg-white/10"
                       >
-                        {phone}
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal/20 text-teal">
+                          <Phone className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span>
+                          <span className="block text-xs uppercase tracking-[0.12em] text-white/60">
+                            Call
+                          </span>
+                          <span className="font-semibold text-white">
+                            {phone}
+                          </span>
+                        </span>
                       </a>
                     </li>
                   )}
                   {email && (
                     <li>
                       <a
-                        className="text-brand-600 hover:text-deep"
                         href={`mailto:${email}`}
+                        className="group flex items-center gap-3 rounded-2xl bg-white/5 p-3 transition-colors hover:bg-white/10"
                       >
-                        {email}
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-teal/20 text-teal">
+                          <Mail className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-xs uppercase tracking-[0.12em] text-white/60">
+                            Email
+                          </span>
+                          <span className="block break-all font-semibold text-white">
+                            {email}
+                          </span>
+                        </span>
                       </a>
                     </li>
                   )}
@@ -150,7 +172,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               </div>
             )}
             <OwnerNote>
-              Phone, email, address and hours are not shown until confirmed in{" "}
+              Business address and hours are not shown until confirmed in{" "}
               <code>src/content/site.ts</code>. The form destination is set with{" "}
               <code>ENQUIRY_WEBHOOK_URL</code>.
             </OwnerNote>

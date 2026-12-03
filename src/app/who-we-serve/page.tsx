@@ -85,7 +85,7 @@ export default function WhoWeServePage() {
                     ))}
                   </ul>
                 </div>
-                <div className="rounded-2xl bg-deep p-6 text-white/85 sm:p-8">
+                <div className="surface surface-deep overflow-hidden rounded-2xl p-6 text-white/85 sm:p-8">
                   <h3 className="flex items-center gap-2 text-lg font-bold text-white!">
                     <Check
                       className="h-5 w-5 text-teal"

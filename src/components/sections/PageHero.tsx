@@ -18,7 +18,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-mist">
+    <section className="surface surface-hero relative overflow-hidden border-b border-line">
       {/* Quiet decorative arcs echoing the revenue-cycle motif */}
       <svg
         className="spin-slow pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] text-teal/25"

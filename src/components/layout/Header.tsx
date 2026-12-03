@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { primaryCta, primaryNav } from "@/content/navigation";
+import { site, telHref } from "@/content/site";
 import { Icon, type IconName } from "@/lib/icons";
 import { cn } from "@/lib/cn";
 
@@ -72,6 +73,8 @@ export function Header({ services }: { services: HeaderService[] }) {
     };
   }, [mobileOpen]);
 
+  const { phone, email } = site.contact;
+
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
@@ -84,7 +87,7 @@ export function Header({ services }: { services: HeaderService[] }) {
           : "border-transparent",
       )}
     >
-      <Container className="flex h-[4.5rem] items-center justify-between gap-6">
+      <Container className="flex h-[4.5rem] items-center justify-between gap-3 lg:gap-6">
         <Logo />
 
         {/* Desktop navigation */}
@@ -174,11 +177,41 @@ export function Header({ services }: { services: HeaderService[] }) {
           </ul>
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          {phone && (
+            <a
+              href={telHref(phone)}
+              aria-label={`Call us at ${phone}`}
+              className="group/ph flex items-center gap-2.5 whitespace-nowrap rounded-full text-deep transition-colors hover:text-brand-600"
+            >
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-aqua text-teal-700 transition-colors group-hover/ph:bg-brand-600 group-hover/ph:text-white">
+                <Phone className="h-[1.05rem] w-[1.05rem]" aria-hidden="true" />
+              </span>
+              <span className="hidden flex-col leading-tight xl:flex">
+                <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-slate">
+                  Call us
+                </span>
+                <span className="font-display text-[0.9375rem] font-bold">
+                  {phone}
+                </span>
+              </span>
+            </a>
+          )}
           <ButtonLink href={primaryCta.href} className="whitespace-nowrap">
             {primaryCta.label}
           </ButtonLink>
         </div>
+
+        {/* Mobile: tap-to-call next to the menu button */}
+        {phone && (
+          <a
+            href={telHref(phone)}
+            aria-label={`Call us at ${phone}`}
+            className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-aqua text-teal-700 lg:hidden"
+          >
+            <Phone className="h-5 w-5" aria-hidden="true" />
+          </a>
+        )}
 
         {/* Mobile toggle */}
         <button
@@ -242,6 +275,38 @@ export function Header({ services }: { services: HeaderService[] }) {
           <ButtonLink href={primaryCta.href} size="lg" className="mt-6 w-full">
             {primaryCta.label}
           </ButtonLink>
+          {(phone || email) && (
+            <ul className="mt-6 space-y-2 rounded-2xl bg-mist p-4">
+              {phone && (
+                <li>
+                  <a
+                    href={telHref(phone)}
+                    className="flex items-center gap-3 rounded-xl px-2 py-2 font-semibold text-deep"
+                  >
+                    <Phone
+                      className="h-5 w-5 text-teal-700"
+                      aria-hidden="true"
+                    />
+                    {phone}
+                  </a>
+                </li>
+              )}
+              {email && (
+                <li>
+                  <a
+                    href={`mailto:${email}`}
+                    className="flex items-center gap-3 rounded-xl px-2 py-2 font-semibold text-deep"
+                  >
+                    <Mail
+                      className="h-5 w-5 text-teal-700"
+                      aria-hidden="true"
+                    />
+                    {email}
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
         </Container>
       </div>
     </header>

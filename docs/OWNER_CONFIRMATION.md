@@ -7,7 +7,7 @@ Brief v0.1 §7 and §10 say these items must be confirmed by the owner. They mus
 | 1 | **Launch service scope:** which of the 7 proposed services are delivered now | All 7 are published as draft | `src/content/services.ts` → `published` |
 | 2 | **Pricing approach** | No prices shown. The FAQ says pricing is scoped after a conversation. | `src/content/faqs.ts` |
 | 3 | **Legal entity name** | Footer shows "Medvanta Healthcare Solutions" | `src/content/site.ts` → `legalName` |
-| 4 | **Phone, email, address, hours** | Hidden (all `null`). Contact is via the form only. | `src/content/site.ts` → `contact` |
+| 4 | **Address, hours** | Phone (+1 (929) 340-7944) and email (info@medvantabilling.com) supplied and live; address and hours hidden |  `src/content/site.ts` → `contact` |
 | 5 | **Enquiry destination** (CRM, inbox, webhook) | Webhook via `ENQUIRY_WEBHOOK_URL`, not yet set | Hosting environment variables |
 | 6 | **Follow-up process / response time** | Says "we will get in touch" with no time promise | `src/app/contact/page.tsx`, `EnquiryForm.tsx` |
 | 7 | **Company story, leadership, team** | Generic "Our focus" text plus an owner note | `src/app/about/page.tsx` |
