@@ -17,12 +17,13 @@ export function Container({
   );
 }
 
-type Tone = "white" | "aqua" | "mist" | "deep";
+type Tone = "white" | "aqua" | "mist" | "blend" | "deep";
 
 const tones: Record<Tone, string> = {
   white: "surface surface-white",
   aqua: "surface surface-aqua",
   mist: "surface surface-mist",
+  blend: "surface surface-blend",
   deep: "surface surface-deep text-white/80",
 };
 
