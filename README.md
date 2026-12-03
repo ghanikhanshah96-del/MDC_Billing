@@ -74,19 +74,20 @@ If the owner later wants browser-based editing, these files map directly onto a 
 ## Enquiries (contact form)
 
 1. The form validates input in the browser, then posts JSON to `/api/enquiry`.
-2. The API checks it again with the same schema. It also applies a honeypot and a simple per-IP rate limit.
-3. Valid enquiries are forwarded server-side to `ENQUIRY_WEBHOOK_URL`, with an optional `ENQUIRY_WEBHOOK_SECRET` bearer token. This can be any endpoint that accepts JSON: a CRM inbound webhook, Zapier/Make, a form backend, or an email-sending function.
-4. In development with no webhook set, enquiries are printed to the server log.
-5. In production with no webhook set, the form returns a clear "temporarily unavailable" error. It never discards an enquiry silently.
+2. The API checks it again with the same schema, plus a honeypot and a per-IP rate limit.
+3. Valid enquiries are **emailed to info@medvantabilling.com via SMTP** (`src/lib/enquiry-delivery.ts`, email layout in `src/lib/enquiry-email.ts`). Reply-To is set to the enquirer. Setup steps: **[docs/EMAIL_SETUP.md](docs/EMAIL_SETUP.md)**.
+4. Optionally, they are also posted to `ENQUIRY_WEBHOOK_URL` (CRM, Zapier, etc.).
+5. In development with nothing configured, enquiries are printed to the server log. In production with nothing configured, the form shows "temporarily unavailable" instead of silently discarding enquiries.
 
-The form tells visitors not to send patient information. Secrets stay server-side and are never exposed to the browser.
+All credentials are server-side environment variables. They are never exposed to the browser or committed.
 
 ## Deployment
 
 Any Node.js host that supports Next.js 16 will work, for example Vercel, Netlify, AWS Amplify or a Node server running `npm start`. Set the following environment variables in the host:
 
 - `NEXT_PUBLIC_SITE_URL=https://medvantabilling.com`
-- `ENQUIRY_WEBHOOK_URL` (and `ENQUIRY_WEBHOOK_SECRET` if used)
+- SMTP variables for the contact form (see `docs/EMAIL_SETUP.md`)
+- Optional: `ENQUIRY_WEBHOOK_URL` (and `ENQUIRY_WEBHOOK_SECRET`)
 - Leave `NEXT_PUBLIC_SHOW_OWNER_NOTES` unset
 
 **Backups:** the whole site, including content, is in this Git repository. Push it to a private remote such as GitHub and that remote is the backup. Enquiries are stored wherever the webhook sends them.

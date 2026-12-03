@@ -8,7 +8,7 @@ Brief v0.1 §7 and §10 say these items must be confirmed by the owner. They mus
 | 2 | **Pricing approach** | No prices shown. The FAQ says pricing is scoped after a conversation. | `src/content/faqs.ts` |
 | 3 | **Legal entity name** | Footer shows "Medvanta Healthcare Solutions" | `src/content/site.ts` → `legalName` |
 | 4 | **Address, hours** | Phone (+1 (929) 340-7944) and email (info@medvantabilling.com) supplied and live; address and hours hidden |  `src/content/site.ts` → `contact` |
-| 5 | **Enquiry destination** (CRM, inbox, webhook) | Webhook via `ENQUIRY_WEBHOOK_URL`, not yet set | Hosting environment variables |
+| 5 | **Enquiry destination** | Email to info@medvantabilling.com via SMTP is built in; SMTP credentials still to be added in Vercel | Vercel env vars (see `docs/EMAIL_SETUP.md`) |
 | 6 | **Follow-up process / response time** | Says "we will get in touch" with no time promise | `src/app/contact/page.tsx`, `EnquiryForm.tsx` |
 | 7 | **Company story, leadership, team** | Generic "Our focus" text plus an owner note | `src/app/about/page.tsx` |
 | 8 | **Testimonials, case studies, credentials** | None shown. Space is marked with an owner note on Home. | `src/app/page.tsx` |

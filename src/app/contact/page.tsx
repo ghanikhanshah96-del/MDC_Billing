@@ -173,8 +173,9 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             )}
             <OwnerNote>
               Business address and hours are not shown until confirmed in{" "}
-              <code>src/content/site.ts</code>. The form destination is set with{" "}
-              <code>ENQUIRY_WEBHOOK_URL</code>.
+              <code>src/content/site.ts</code>. Enquiries are emailed via SMTP
+              once the SMTP settings are added (see{" "}
+              <code>docs/EMAIL_SETUP.md</code>).
             </OwnerNote>
           </aside>
         </Container>

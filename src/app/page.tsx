@@ -293,7 +293,10 @@ export default function HomePage() {
         >
           {principles.map((p) => {
             return (
-              <li key={p.title} className="rounded-2xl bg-white p-6 shadow-soft">
+              <li
+                key={p.title}
+                className="rounded-2xl bg-white p-6 shadow-soft"
+              >
                 <Icon
                   name={p.icon}
                   className="h-7 w-7 text-teal-700"

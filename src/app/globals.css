@@ -440,7 +440,11 @@
   /* Page tops: soft blue gradient with a gentle teal glow in the corner */
   .surface-hero {
     background:
-      radial-gradient(40rem 26rem at 100% 0%, rgb(98 170 165 / 0.22), transparent 65%),
+      radial-gradient(
+        40rem 26rem at 100% 0%,
+        rgb(98 170 165 / 0.22),
+        transparent 65%
+      ),
       linear-gradient(180deg, #e3eef8 0%, #f4f8fc 100%);
   }
 }
