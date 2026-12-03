@@ -66,10 +66,15 @@ export default async function ServicePage({
         ]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={`/contact?service=${service.slug}`} size="lg" arrow>
+          <ButtonLink
+            href={`/contact?service=${service.slug}`}
+            size="lg"
+            variant="inverse"
+            arrow
+          >
             Discuss {service.shortTitle.toLowerCase()}
           </ButtonLink>
-          <ButtonLink href="/services" size="lg" variant="secondary">
+          <ButtonLink href="/services" size="lg" variant="outlineLight">
             All services
           </ButtonLink>
         </div>

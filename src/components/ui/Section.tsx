@@ -83,7 +83,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className={cn("eyebrow", tone === "dark" && "text-teal!")}>
+        <p className={cn("eyebrow", tone === "dark" && "text-teal-300!")}>
           {eyebrow}
         </p>
       )}

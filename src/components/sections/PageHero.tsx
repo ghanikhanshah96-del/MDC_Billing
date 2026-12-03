@@ -18,10 +18,10 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="surface surface-hero relative overflow-hidden border-b border-line">
+    <section className="surface surface-hero relative overflow-hidden">
       {/* Quiet decorative arcs echoing the revenue-cycle motif */}
       <svg
-        className="spin-slow pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] text-teal/25"
+        className="spin-slow pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] text-white/15"
         viewBox="0 0 400 400"
         fill="none"
         aria-hidden="true"
@@ -52,7 +52,7 @@ export function PageHero({
       <Container className="relative py-14 sm:py-16 lg:py-20">
         {breadcrumbs && (
           <div className="enter">
-            <Breadcrumbs items={breadcrumbs} />
+            <Breadcrumbs items={breadcrumbs} tone="dark" />
           </div>
         )}
         <div className="mt-6 max-w-3xl">
@@ -72,7 +72,7 @@ export function PageHero({
           </h1>
           {intro && (
             <div
-              className="enter mt-5 text-lg leading-relaxed text-slate sm:text-xl"
+              className="enter mt-5 text-lg leading-relaxed text-white/80 sm:text-xl"
               style={{ "--d": "200ms" } as React.CSSProperties}
             >
               {intro}
