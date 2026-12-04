@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { TopBar } from "@/components/layout/TopBar";
 import {
   RevealObserver,
   revealBootScript,
@@ -83,7 +82,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <TopBar />
         <Header services={headerServices} />
         <main id="main" className="flex-1">
           {children}

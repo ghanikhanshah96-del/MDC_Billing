@@ -177,24 +177,14 @@ export function Header({ services }: { services: HeaderService[] }) {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           {phone && (
             <a
               href={telHref(phone)}
               aria-label={`Call us at ${phone}`}
-              className="group/ph flex items-center gap-2.5 whitespace-nowrap rounded-full text-deep transition-colors hover:text-brand-600"
+              className="hidden whitespace-nowrap font-display text-[0.9375rem] font-bold text-deep transition-colors hover:text-brand-600 xl:inline"
             >
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-aqua text-teal-700 transition-colors group-hover/ph:bg-brand-600 group-hover/ph:text-white">
-                <Phone className="h-[1.05rem] w-[1.05rem]" aria-hidden="true" />
-              </span>
-              <span className="hidden flex-col leading-tight xl:flex">
-                <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-slate">
-                  Call us
-                </span>
-                <span className="font-display text-[0.9375rem] font-bold">
-                  {phone}
-                </span>
-              </span>
+              {phone}
             </a>
           )}
           <ButtonLink href={primaryCta.href} className="whitespace-nowrap">
